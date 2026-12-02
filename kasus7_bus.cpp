@@ -25,6 +25,8 @@ Bus dataBus[KAPASITAS] = {
 
 int jumlahData = 8;
 bool sudahUrut = false;
+void menuSortingSearching();
+void menuQueue();
 
 void bersihkanInput() {
     cin.clear();
