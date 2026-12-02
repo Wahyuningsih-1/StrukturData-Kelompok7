@@ -168,3 +168,77 @@ void menuSortingSearching() {
         }
     } while (pilih != 0);
 }
+Bus antrean[KAP_QUEUE];
+int qFront = 0;
+int qRear = -1;
+
+bool queuePenuh()  { return qRear == KAP_QUEUE - 1; }
+bool queueKosong() { return qFront > qRear; }
+
+void enqueue(int kode) {
+    if (queuePenuh()) {
+        cout << "Queue penuh" << endl;
+        return;
+    }
+    int idx = cariLinear(kode);
+    if (idx == -1) {
+        cout << "Data tidak ditemukan" << endl;
+        return;
+    }
+    qRear++;
+    antrean[qRear] = dataBus[idx];
+    cout << "Enqueue berhasil: kode " << antrean[qRear].kode
+         << " - " << antrean[qRear].tujuan << endl;
+}
+
+void dequeue() {
+    if (queueKosong()) {
+        cout << "Queue kosong" << endl;
+        return;
+    }
+    cout << "Dequeue berhasil. Data keluar: kode " << antrean[qFront].kode
+         << " - " << antrean[qFront].tujuan << endl;
+    qFront++;
+}
+
+void tampilkanQueue() {
+    if (queueKosong()) {
+        cout << "Queue kosong" << endl;
+        return;
+    }
+    cout << "Isi queue (front ke rear):" << endl;
+    for (int i = qFront; i <= qRear; i++) {
+        cout << "  " << antrean[i].kode << " - " << antrean[i].tujuan
+             << " | kursi " << antrean[i].kursi
+             << " | tahun " << antrean[i].tahun << endl;
+    }
+    cout << "Front : " << antrean[qFront].kode << " - " << antrean[qFront].tujuan << endl;
+    cout << "Rear  : " << antrean[qRear].kode << " - " << antrean[qRear].tujuan << endl;
+}
+
+void menuQueue() {
+    int pilih;
+    do {
+        cout << "\n--- QUEUE ---" << endl;
+        cout << "1. Enqueue (input Kode)" << endl;
+        cout << "2. Dequeue" << endl;
+        cout << "3. Tampilkan queue" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilihan: ";
+        cin >> pilih;
+        if (cin.fail()) { bersihkanInput(); pilih = -1; }
+
+        if (pilih == 1) {
+            int kode;
+            cout << "Masukkan kode bus: ";
+            cin >> kode;
+            enqueue(kode);
+        } else if (pilih == 2) {
+            dequeue();
+        } else if (pilih == 3) {
+            tampilkanQueue();
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
+    } while (pilih != 0);
+}
