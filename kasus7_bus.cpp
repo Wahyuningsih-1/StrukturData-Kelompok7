@@ -14,13 +14,13 @@ struct Bus {
 };
 Bus dataBus[KAPASITAS] = {
     {724, "Makassar - Parepare",   12, 2021},
-    {708, "Makassar - Maros",      20, 2021},
-    {731, "Makassar - Bone",        8, 2023},
-    {715, "Makassar - Bulukumba",  15, 2022},
-    {702, "Makassar - Gowa",       25, 2020},
-    {727, "Makassar - Palopo",      5, 2024},
-    {719, "Makassar - Sinjai",     10, 2022},
-    {711, "Makassar - Takalar",    18, 2023}
+    {708, "Makassar - Maros",      20, 2023},
+    {731, "Makassar - Bone",        8, 2022},
+    {715, "Makassar - Bulukumba",  15, 2020},
+    {702, "Makassar - Gowa",       25, 2024},
+    {727, "Makassar - Palopo",      5, 2022},
+    {719, "Makassar - Sinjai",     10, 2023},
+    {711, "Makassar - Takalar",    18, 2021}
 };
 
 int jumlahData = 8;
