@@ -24,4 +24,3 @@ Tugas Kelompok Struktur Data, **Kasus 7: Data Bus Antarkota**. Program C++ yang 
 - `README.md` — Dokumentasi anggota kelompok dan pembagian tugas
 - `kasus7_bus.cpp` — Program C++ Kasus 7 (satu fungsi `main()`, tanpa pustaka `stack`, `queue`, dan `std::sort`)
 - `screenshot/` — Screenshot hasil output pengujian program
--
