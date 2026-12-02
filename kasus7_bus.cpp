@@ -50,3 +50,55 @@ void tampilkanData() {
     }
     cout << string(65, '-') << endl;
 }
+
+void tambahdata() {
+    if (jumlahData >= KAPASITAS) {
+        cout << "Array penuh, data tidak dapat ditambahkan." << endl;
+        return;
+    }
+    Bus b;
+    cout << "Kode bus      : ";
+    cin >> b.kode;
+    if (cin.fail()) { bersihkanInput(); cout << "Input tidak valid." << endl; return; }
+    if (cariLinear(b.kode) != -1) {
+        cout << "Kode bus sudah ada, data tidak ditambahkan." << endl;
+        return;
+    }
+    bersihkanInput();
+    cout << "Tujuan        : ";
+    getline(cin, b.tujuan);
+    cout << "Sisa kursi    : ";
+    cin >> b.kursi;
+    cout << "Tahun armada  : ";
+    cin >> b.tahun;
+    if (cin.fail()) { bersihkanInput(); cout << "Input tidak valid." << endl; return; }
+    dataBus[jumlahData] = b;
+    jumlahData++;
+    sudahUrut = false;
+    cout << "Data berhasil ditambahkan." << endl;
+}
+
+int main() {
+    int pilih;
+    do {
+        cout << "\n===== MENU DATA BUS ANTARKOTA =====" << endl;
+        cout << "1. Tampilkan data" << endl;
+        cout << "2. Sorting dan Searching" << endl;
+        cout << "3. Queue" << endl;
+        cout << "4. Tambah Data" << endl;
+        cout << "0. Keluar" << endl;
+        cout << "Pilih menu: ";
+        cin >> pilih;
+        if (cin.fail()) { bersihkanInput(); pilih = -1; }
+
+        switch (pilih) {
+            case 1: tampilkanData(); break;
+            case 2: menuSortingSearching(); break;
+            case 3: menuQueue(); break;
+            case 4: tambahdata(); break;
+            case 0: cout << "Program selesai" << endl; break;
+            default: cout << "Menu tidak valid." << endl;
+        }
+    } while (pilih != 0);
+    return 0;
+}
