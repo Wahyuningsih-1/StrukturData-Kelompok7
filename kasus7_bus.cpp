@@ -102,3 +102,69 @@ int main() {
     } while (pilih != 0);
     return 0;
 }
+void bubbleSortKode() {
+    for (int i = 0; i < jumlahData - 1; i++) {
+        bool tukar = false;
+        for (int j = 0; j < jumlahData - 1 - i; j++) {
+            if (dataBus[j].kode > dataBus[j + 1].kode) {
+                Bus temp = dataBus[j];
+                dataBus[j] = dataBus[j + 1];
+                dataBus[j + 1] = temp;
+                tukar = true;
+            }
+        }
+        if (!tukar) break;
+    }
+    sudahUrut = true;
+}
+
+int binarySearchKode(int kode) {
+    int kiri = 0, kanan = jumlahData - 1;
+    while (kiri <= kanan) {
+        int mid = (kiri + kanan) / 2;
+        if (dataBus[mid].kode == kode) return mid;
+        else if (dataBus[mid].kode < kode) kiri = mid + 1;
+        else kanan = mid - 1;
+    }
+    return -1;
+}
+
+void menuSortingSearching() {
+    int pilih;
+    do {
+        cout << "\n--- SORTING DAN SEARCHING ---" << endl;
+        cout << "1. Urutkan data (Bubble Sort)" << endl;
+        cout << "2. Cari data berdasarkan Kode (Binary Search)" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilihan: ";
+        cin >> pilih;
+        if (cin.fail()) { bersihkanInput(); pilih = -1; }
+
+        if (pilih == 1) {
+            cout << "\nData sebelum diurutkan:";
+            tampilkanData();
+            bubbleSortKode();
+            cout << "\nData setelah diurutkan berdasarkan kode:";
+            tampilkanData();
+        } else if (pilih == 2) {
+            if (!sudahUrut) {
+                cout << "Data belum diurutkan" << endl;
+            } else {
+                int kode;
+                cout << "Masukkan kode bus: ";
+                cin >> kode;
+                int idx = binarySearchKode(kode);
+                if (idx == -1) {
+                    cout << "Kode bus tidak ditemukan" << endl;
+                } else {
+                    cout << "Indeks       : " << idx << endl;
+                    cout << "Tujuan       : " << dataBus[idx].tujuan << endl;
+                    cout << "Sisa kursi   : " << dataBus[idx].kursi << endl;
+                    cout << "Tahun armada : " << dataBus[idx].tahun << endl;
+                }
+            }
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
+    } while (pilih != 0);
+}
